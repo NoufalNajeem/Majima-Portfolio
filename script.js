@@ -9,20 +9,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const isMobileViewport = () => window.matchMedia('(max-width: 768px)').matches;
   const getCanvasPalette = () => {
     if (isPearlTheme()) {
+      const mobLight = isMobileViewport();
       return {
         bg: '#fff9fb',
         bgPanel: 'rgba(255, 255, 255, 0.94)',
         ink: '#111118',
         muted: '#525264',
-        accent: '#e21456',
+        accent: mobLight ? '#e21456' : '#e11d48',
         bright: '#be123c',
         soft: '#fb7185',
         secondary: '#fb7185',
-        cyan: '#e21456',
-        coreFill: '#e21456',
-        ring: 'rgba(226, 20, 86, 0.28)',
-        path: 'rgba(226, 20, 86, 0.42)',
-        rgbPrimary: '226, 20, 86',
+        cyan: mobLight ? '#e21456' : '#e11d48',
+        coreFill: mobLight ? '#e21456' : '#e11d48',
+        ring: mobLight ? 'rgba(226, 20, 86, 0.28)' : 'rgba(225, 29, 72, 0.28)',
+        path: mobLight ? 'rgba(226, 20, 86, 0.42)' : 'rgba(225, 29, 72, 0.42)',
+        rgbPrimary: mobLight ? '226, 20, 86' : '225, 29, 72',
         rgbBright: '190, 18, 60',
         rgbSecondary: '251, 113, 133',
         rgbHead: '17, 17, 24'
@@ -255,7 +256,7 @@ document.addEventListener('DOMContentLoaded', () => {
               ctx.fillText(s.chars[idx], s.x, y);
             } else if (idx === 0) {
               ctx.fillStyle = isPearlTheme()
-                ? 'rgba(226, 20, 86, 0.8)'
+                ? `rgba(${pal.rgbPrimary}, 0.8)`
                 : (isMobileViewport() ? 'rgba(184, 163, 218, 0.42)' : 'rgba(233, 213, 255, 0.58)');
               ctx.fillText(s.chars[idx], s.x, y);
             } else {
@@ -1879,7 +1880,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Subtle ambient radial glow behind active rung
       const activeY = topY + activeHelix * stepY;
       const field = hCtx.createRadialGradient(cx, activeY, 4, cx, activeY, 110);
-      field.addColorStop(0, pearl ? 'rgba(226, 20, 86, 0.14)' : `rgba(${pal.rgbPrimary}, 0.24)`);
+      field.addColorStop(0, pearl ? `rgba(${pal.rgbPrimary}, 0.14)` : `rgba(${pal.rgbPrimary}, 0.24)`);
       field.addColorStop(0.55, pearl ? 'rgba(251, 113, 133, 0.08)' : 'rgba(56, 189, 248, 0.08)');
       field.addColorStop(1, 'transparent');
       hCtx.fillStyle = field;
@@ -1913,7 +1914,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const mobDark = !pearl && isMobileViewport();
           if (strandSign === 1) {
             hCtx.strokeStyle = pearl
-              ? `rgba(226, 20, 86, ${alpha.toFixed(2)})`
+              ? `rgba(${pal.rgbPrimary}, ${alpha.toFixed(2)})`
               : `rgba(${mobDark ? '158, 130, 201' : '216, 180, 254'}, ${alpha.toFixed(2)})`;
             hCtx.shadowColor = isFront ? `rgba(${pal.rgbBright}, ${mobDark ? 0.25 : 0.45})` : 'transparent';
           } else {
@@ -1948,15 +1949,15 @@ document.addEventListener('DOMContentLoaded', () => {
         hCtx.save();
         if (isCurrent) {
           const rungGrad = hCtx.createLinearGradient(x1, y, x2, y);
-          rungGrad.addColorStop(0, pearl ? '#e21456' : pal.accent);
+          rungGrad.addColorStop(0, pal.accent);
           rungGrad.addColorStop(0.5, pearl ? '#fb7185' : pal.ink);
           rungGrad.addColorStop(1, pearl ? '#be123c' : pal.cyan);
           hCtx.strokeStyle = rungGrad;
-          hCtx.shadowColor = pearl ? 'rgba(226, 20, 86, 0.4)' : `rgba(${pal.rgbBright}, 0.7)`;
+          hCtx.shadowColor = pearl ? `rgba(${pal.rgbPrimary}, 0.4)` : `rgba(${pal.rgbBright}, 0.7)`;
           hCtx.shadowBlur = pearl ? 4 : 10;
           hCtx.lineWidth = 2.6;
         } else {
-          hCtx.strokeStyle = pearl ? 'rgba(226, 20, 86, 0.3)' : `rgba(${pal.rgbPrimary}, 0.42)`;
+          hCtx.strokeStyle = pearl ? `rgba(${pal.rgbPrimary}, 0.3)` : `rgba(${pal.rgbPrimary}, 0.42)`;
           hCtx.lineWidth = 1.3;
         }
         hCtx.beginPath();
@@ -1987,7 +1988,7 @@ document.addEventListener('DOMContentLoaded', () => {
             hCtx.arc(nx, y, radius + 5, 0, Math.PI * 2);
             hCtx.fill();
           }
-          hCtx.shadowColor = pearl ? 'rgba(226, 20, 86, 0.35)' : fill;
+          hCtx.shadowColor = pearl ? `rgba(${pal.rgbPrimary}, 0.35)` : fill;
           hCtx.shadowBlur = isCurrent ? (pearl ? 5 : 12) : (pearl ? 2 : 5);
           hCtx.fillStyle = fill;
           hCtx.beginPath();
@@ -2004,8 +2005,8 @@ document.addEventListener('DOMContentLoaded', () => {
         drawNode(
           x1,
           isCurrent ? 7 : (z1 > 0 ? 5.2 : 3.8),
-          z1 > 0 ? (pearl ? '#e21456' : '#d8b4fe') : (pearl ? '#fda4af' : '#7c3aed'),
-          pearl ? 'rgba(226, 20, 86, 0.2)' : `rgba(${pal.rgbBright}, 0.28)`
+          z1 > 0 ? (pearl ? pal.accent : '#d8b4fe') : (pearl ? '#fda4af' : '#7c3aed'),
+          pearl ? `rgba(${pal.rgbPrimary}, 0.2)` : `rgba(${pal.rgbBright}, 0.28)`
         );
         drawNode(
           x2,
@@ -2029,7 +2030,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         hCtx.save();
         if (isCurrent) {
-          hCtx.shadowColor = pearl ? 'rgba(226, 20, 86, 0.3)' : 'rgba(192, 132, 252, 0.85)';
+          hCtx.shadowColor = pearl ? `rgba(${pal.rgbPrimary}, 0.3)` : 'rgba(192, 132, 252, 0.85)';
           hCtx.shadowBlur = pearl ? 4 : 10;
         }
         hCtx.fillStyle = isCurrent ? pal.ink : (pearl ? '#525264' : 'rgba(186, 174, 218, 0.72)');
@@ -2116,7 +2117,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (beaconPulses.length < 2 && Math.random() < 0.024) beaconPulses.push(0);
 
         // Subtle base telemetry horizon grid
-        bCtx.strokeStyle = pearl ? 'rgba(226, 20, 86, 0.14)' : 'rgba(168, 85, 247, 0.18)';
+        bCtx.strokeStyle = pearl ? `rgba(${pal.rgbPrimary}, 0.14)` : 'rgba(168, 85, 247, 0.18)';
         bCtx.lineWidth = 1;
         bCtx.beginPath();
         bCtx.ellipse(w * 0.5, h * 0.78, 108, 22, 0, 0, Math.PI * 2);
@@ -2134,7 +2135,7 @@ document.addEventListener('DOMContentLoaded', () => {
         bCtx.save();
         bCtx.setLineDash([4, 5]);
         bCtx.lineDashOffset = -bt * 14;
-        bCtx.strokeStyle = pearl ? 'rgba(226, 20, 86, 0.48)' : 'rgba(192, 132, 252, 0.52)';
+        bCtx.strokeStyle = pearl ? `rgba(${pal.rgbPrimary}, 0.48)` : 'rgba(192, 132, 252, 0.52)';
         bCtx.lineWidth = 1.6;
         bCtx.beginPath();
         bCtx.moveTo(envX + 26, envY - 8);
@@ -2206,7 +2207,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // 2. Pulsing Location Pin Node for Kochi (Right)
         beaconPulses.forEach((p) => {
           bCtx.strokeStyle = pearl
-            ? `rgba(226, 20, 86, ${((1 - p) * 0.55).toFixed(3)})`
+            ? `rgba(${pal.rgbPrimary}, ${((1 - p) * 0.55).toFixed(3)})`
             : `rgba(103, 232, 249, ${((1 - p) * 0.6).toFixed(3)})`;
           bCtx.lineWidth = 1.4;
           bCtx.beginPath();

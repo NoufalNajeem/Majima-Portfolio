@@ -6,45 +6,67 @@
 document.addEventListener('DOMContentLoaded', () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isPearlTheme = () => document.documentElement.dataset.theme === 'pearl';
-  const getCanvasPalette = () => (
-    isPearlTheme()
-      ? {
-          bg: '#fff9fb',
-          bgPanel: 'rgba(255, 255, 255, 0.94)',
-          ink: '#111118',
-          muted: '#525264',
-          accent: '#e11d48',
-          bright: '#be123c',
-          soft: '#fb7185',
-          secondary: '#fb7185',
-          cyan: '#e11d48',
-          coreFill: '#e11d48',
-          ring: 'rgba(225, 29, 72, 0.28)',
-          path: 'rgba(225, 29, 72, 0.42)',
-          rgbPrimary: '225, 29, 72',
-          rgbBright: '190, 18, 60',
-          rgbSecondary: '251, 113, 133',
-          rgbHead: '17, 17, 24'
-        }
-      : {
-          bg: '#090710',
-          bgPanel: 'rgba(18, 13, 34, 0.9)',
-          ink: '#f3efff',
-          muted: '#a89ec4',
-          accent: '#a855f7',
-          bright: '#c084fc',
-          soft: '#e9d5ff',
-          secondary: '#818cf8',
-          cyan: '#67e8f9',
-          coreFill: '#ffffff',
-          ring: 'rgba(168, 85, 247, 0.24)',
-          path: 'rgba(168, 85, 247, 0.38)',
-          rgbPrimary: '168, 85, 247',
-          rgbBright: '192, 132, 252',
-          rgbSecondary: '129, 140, 248',
-          rgbHead: '245, 243, 255'
-        }
-  );
+  const isMobileViewport = () => window.matchMedia('(max-width: 768px)').matches;
+  const getCanvasPalette = () => {
+    if (isPearlTheme()) {
+      return {
+        bg: '#fff9fb',
+        bgPanel: 'rgba(255, 255, 255, 0.94)',
+        ink: '#111118',
+        muted: '#525264',
+        accent: '#e11d48',
+        bright: '#be123c',
+        soft: '#fb7185',
+        secondary: '#fb7185',
+        cyan: '#e11d48',
+        coreFill: '#e11d48',
+        ring: 'rgba(225, 29, 72, 0.28)',
+        path: 'rgba(225, 29, 72, 0.42)',
+        rgbPrimary: '225, 29, 72',
+        rgbBright: '190, 18, 60',
+        rgbSecondary: '251, 113, 133',
+        rgbHead: '17, 17, 24'
+      };
+    }
+    if (isMobileViewport()) {
+      return {
+        bg: '#090710',
+        bgPanel: 'rgba(18, 13, 32, 0.9)',
+        ink: '#ebe6f7',
+        muted: '#9d93ba',
+        accent: '#7e52b5',
+        bright: '#9e82c9',
+        soft: '#b8a4d9',
+        secondary: '#7c84bd',
+        cyan: '#82a7c4',
+        coreFill: '#ebe6f7',
+        ring: 'rgba(126, 82, 181, 0.22)',
+        path: 'rgba(126, 82, 181, 0.34)',
+        rgbPrimary: '126, 82, 181',
+        rgbBright: '158, 130, 201',
+        rgbSecondary: '124, 132, 189',
+        rgbHead: '224, 217, 242'
+      };
+    }
+    return {
+      bg: '#090710',
+      bgPanel: 'rgba(18, 13, 34, 0.9)',
+      ink: '#f3efff',
+      muted: '#a89ec4',
+      accent: '#a855f7',
+      bright: '#c084fc',
+      soft: '#e9d5ff',
+      secondary: '#818cf8',
+      cyan: '#67e8f9',
+      coreFill: '#ffffff',
+      ring: 'rgba(168, 85, 247, 0.24)',
+      path: 'rgba(168, 85, 247, 0.38)',
+      rgbPrimary: '168, 85, 247',
+      rgbBright: '192, 132, 252',
+      rgbSecondary: '129, 140, 248',
+      rgbHead: '245, 243, 255'
+    };
+  };
 
   /* ---------- Theme Toggle (Default Dark Obsidian Violet / Light Rose White) ---------- */
   const themeToggleBtn = document.getElementById('themeToggle');
@@ -232,10 +254,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 : `rgba(${pal.rgbBright}, ${alpha.toFixed(3)})`;
               ctx.fillText(s.chars[idx], s.x, y);
             } else if (idx === 0) {
-              ctx.fillStyle = isPearlTheme() ? 'rgba(225, 29, 72, 0.8)' : 'rgba(233, 213, 255, 0.58)';
+              ctx.fillStyle = isPearlTheme()
+                ? 'rgba(225, 29, 72, 0.8)'
+                : (isMobileViewport() ? 'rgba(184, 163, 218, 0.42)' : 'rgba(233, 213, 255, 0.58)');
               ctx.fillText(s.chars[idx], s.x, y);
             } else {
-              const baseAlpha = fade * (isPearlTheme() ? 0.34 : 0.42);
+              const baseAlpha = fade * (isPearlTheme() ? 0.34 : (isMobileViewport() ? 0.3 : 0.42));
               ctx.fillStyle = s.tint === 'indigo'
                 ? `rgba(${pal.rgbSecondary}, ${baseAlpha.toFixed(3)})`
                 : `rgba(${pal.rgbPrimary}, ${baseAlpha.toFixed(3)})`;
@@ -1886,18 +1910,19 @@ document.addEventListener('DOMContentLoaded', () => {
           const y1 = topY + t1 * stepY;
 
           hCtx.save();
+          const mobDark = !pearl && isMobileViewport();
           if (strandSign === 1) {
             hCtx.strokeStyle = pearl
               ? `rgba(225, 29, 72, ${alpha.toFixed(2)})`
-              : `rgba(216, 180, 254, ${alpha.toFixed(2)})`;
-            hCtx.shadowColor = isFront ? `rgba(${pal.rgbBright}, 0.45)` : 'transparent';
+              : `rgba(${mobDark ? '158, 130, 201' : '216, 180, 254'}, ${alpha.toFixed(2)})`;
+            hCtx.shadowColor = isFront ? `rgba(${pal.rgbBright}, ${mobDark ? 0.25 : 0.45})` : 'transparent';
           } else {
             hCtx.strokeStyle = pearl
               ? `rgba(251, 113, 133, ${(alpha * 0.92).toFixed(2)})`
-              : `rgba(103, 232, 249, ${alpha.toFixed(2)})`;
-            hCtx.shadowColor = isFront ? (pearl ? 'rgba(251, 113, 133, 0.35)' : 'rgba(56, 189, 248, 0.55)') : 'transparent';
+              : `rgba(${mobDark ? '130, 167, 196' : '103, 232, 249'}, ${alpha.toFixed(2)})`;
+            hCtx.shadowColor = isFront ? (pearl ? 'rgba(251, 113, 133, 0.35)' : `rgba(${mobDark ? '130, 167, 196' : '56, 189, 248'}, ${mobDark ? 0.3 : 0.55})`) : 'transparent';
           }
-          hCtx.shadowBlur = isFront ? (pearl ? 3 : 8) : 0;
+          hCtx.shadowBlur = isFront ? (pearl || mobDark ? 3 : 8) : 0;
           hCtx.lineWidth = 1.4 + depth * 2;
           hCtx.lineCap = 'round';
           hCtx.beginPath();

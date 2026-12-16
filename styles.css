@@ -2875,6 +2875,122 @@ a.channel-item:hover {
     font-size: 0.78rem;
     border-radius: 999px;
   }
+
+  /* Subtle Matte Violet Palette for Mobile AMOLED Displays (Dark Mode Only) */
+  :root:not([data-theme="pearl"]) {
+    --accent: #7e52b5;
+    --accent-bright: #9e82c9;
+    --accent-indigo: #7c84bd;
+    --accent-soft: rgba(126, 82, 181, 0.14);
+    --panel: rgba(18, 13, 32, 0.88);
+    --panel-border: rgba(126, 82, 181, 0.22);
+    --panel-border-strong: rgba(158, 130, 201, 0.38);
+  }
+
+  :root:not([data-theme="pearl"]) .matrix-canvas {
+    opacity: 0.42;
+  }
+
+  :root:not([data-theme="pearl"]) .logo-emblem {
+    filter: drop-shadow(0 0 5px rgba(126, 82, 181, 0.22));
+  }
+
+  :root:not([data-theme="pearl"]) .logo-text {
+    background: linear-gradient(90deg, #ede9f8, #b6a2d6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  :root:not([data-theme="pearl"]) .logo-role-title {
+    background: linear-gradient(90deg, #9e82c9 0%, #c6b7e0 48%, #ede9f8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  :root:not([data-theme="pearl"]) .logo-status,
+  :root:not([data-theme="pearl"]) .chat-fab-pulse {
+    background: #9e82c9;
+    box-shadow: 0 0 6px rgba(158, 130, 201, 0.4);
+  }
+
+  :root:not([data-theme="pearl"]) .cyber-divider-node {
+    border-color: rgba(126, 82, 181, 0.3);
+    box-shadow: 0 0 10px rgba(126, 82, 181, 0.12);
+  }
+
+  :root:not([data-theme="pearl"]) .cyber-node-gem {
+    background: #9e82c9;
+    box-shadow: 0 0 5px rgba(158, 130, 201, 0.45);
+  }
+
+  :root:not([data-theme="pearl"]) .cyber-divider-packet {
+    background: linear-gradient(90deg, transparent, #8b68bd, #7680b8, transparent);
+    box-shadow: none;
+  }
+
+  :root:not([data-theme="pearl"]) .stat-num {
+    text-shadow: none;
+  }
+
+  :root:not([data-theme="pearl"]) .btn-primary,
+  :root:not([data-theme="pearl"]) .chat-fab,
+  :root:not([data-theme="pearl"]) .chat-msg.is-user {
+    background: #331954;
+    border-color: rgba(158, 130, 201, 0.34);
+    color: #efeaf9;
+    box-shadow: 0 8px 18px rgba(9, 7, 16, 0.55);
+  }
+
+  :root:not([data-theme="pearl"]) .btn-ghost,
+  :root:not([data-theme="pearl"]) .theme-toggle,
+  :root:not([data-theme="pearl"]) .hamburger,
+  :root:not([data-theme="pearl"]) .helix-pill,
+  :root:not([data-theme="pearl"]) .filter-btn,
+  :root:not([data-theme="pearl"]) .details-toggle {
+    border-color: rgba(126, 82, 181, 0.3);
+  }
+
+  :root:not([data-theme="pearl"]) .stage-meter-fill,
+  :root:not([data-theme="pearl"]) .neo-bar-fill,
+  :root:not([data-theme="pearl"]) .kpi-bar-fill,
+  :root:not([data-theme="pearl"]) .glass-progress-fill,
+  :root:not([data-theme="pearl"]) .method-step::before {
+    background: linear-gradient(90deg, #7e52b5, #9e82c9, #7c84bd);
+    box-shadow: none;
+  }
+
+  :root:not([data-theme="pearl"]) .edu-dot,
+  :root:not([data-theme="pearl"]) .about-dot.is-active,
+  :root:not([data-theme="pearl"]) .skill-dot.is-active,
+  :root:not([data-theme="pearl"]) .project-dot.is-active {
+    background: #9e82c9;
+    box-shadow: 0 0 6px rgba(158, 130, 201, 0.35);
+  }
+
+  :root:not([data-theme="pearl"]) .edu-dot-cyan,
+  :root:not([data-theme="pearl"]) .edu-traj-route,
+  :root:not([data-theme="pearl"]) .exp-widget-metric,
+  :root:not([data-theme="pearl"]) .beacon-coords,
+  :root:not([data-theme="pearl"]) .contact-location-pill .loc-coords {
+    color: #82a7c4;
+  }
+
+  :root:not([data-theme="pearl"]) .edu-dot-cyan {
+    background: #82a7c4;
+    box-shadow: 0 0 5px rgba(130, 167, 196, 0.35);
+  }
+
+  :root:not([data-theme="pearl"]) .edu-signal-beam,
+  :root:not([data-theme="pearl"]) .contact-signal-beam {
+    background: linear-gradient(90deg, transparent, #8b68bd, #82a7c4, transparent);
+    box-shadow: none;
+  }
+
+  :root:not([data-theme="pearl"]) .chat-msg a {
+    color: #b8a3da;
+  }
 }
 
 /* ===== Portfolio Assistant Chatbot (Bottom-Right +100px Offset) ===== */

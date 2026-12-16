@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="lightShieldBody" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="60%" stop-color="#fff5f8"/>
+      <stop offset="100%" stop-color="#ffe4ec"/>
+    </linearGradient>
+    <linearGradient id="lightShieldEdge" x1="9" y1="5" x2="55" y2="59" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="50%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#9f1239"/>
+    </linearGradient>
+    <linearGradient id="lightJGrad" x1="34" y1="26" x2="47" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#be123c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Angular Hex Cyber Shield -->
+  <path d="M32 3.5L55.5 13V31.5C55.5 46.2 45.2 55.6 32 60.5C18.8 55.6 8.5 46.2 8.5 31.5V13L32 3.5Z"
+        fill="url(#lightShieldBody)" stroke="url(#lightShieldEdge)" stroke-width="2.4" stroke-linejoin="round"/>
+
+  <!-- Subtle 3D Right Facet Shading -->
+  <path d="M32 5V59C44.2 54.4 54 45.4 54 31.5V14L32 5Z" fill="#e11d48" fill-opacity="0.06"/>
+
+  <!-- Inner Bevel Armor Trim -->
+  <path d="M32 8.2L51 15.9V31.2C51 43.2 42.6 51.1 32 55.4C21.4 51.1 13 43.2 13 31.2V15.9L32 8.2Z"
+        stroke="#e11d48" stroke-opacity="0.22" stroke-width="1.1" stroke-linejoin="round"/>
+
+  <!-- Top Security Padlock Crest -->
+  <path d="M28.6 17V14.7A3.4 3.4 0 0 1 35.4 14.7V17"
+        stroke="#111118" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M27.4 16.8H36.6V21.1L32 22.8L27.4 21.1V16.8Z" fill="#e11d48"/>
+  <circle cx="32" cy="19.3" r="1.15" fill="#ffffff"/>
+
+  <!-- Side Circuit Pin Traces -->
+  <path d="M13 23.2H16.6L18.4 25" stroke="#e11d48" stroke-opacity="0.6" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="18.8" cy="25.4" r="1.1" fill="#e11d48"/>
+  <path d="M51 23.2H47.4L45.6 25" stroke="#e11d48" stroke-opacity="0.6" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="45.2" cy="25.4" r="1.1" fill="#e11d48"/>
+
+  <!-- Bold Geometric 'M' -->
+  <path d="M16.8 42.5V26.5H20.4L23.8 34.4L27.2 26.5H30.8V42.5H27.4V32.8L24.7 39H22.9L20.2 32.8V42.5H16.8Z"
+        fill="#111118"/>
+
+  <!-- Bold Geometric 'J' -->
+  <path d="M35.8 26.5H47.2V37.2C47.2 41.2 44.5 43.2 40.3 43.2C37.1 43.2 34.9 41.8 34.1 39.4L37.2 38C37.7 39.5 38.8 40.1 40.3 40.1C42.4 40.1 43.6 39 43.6 36.8V29.7H35.8V26.5Z"
+        fill="url(#lightJGrad)"/>
+
+  <!-- Lower Security Chevron Accent -->
+  <path d="M23.5 46.8L32 50.6L40.5 46.8" stroke="#e11d48" stroke-opacity="0.7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

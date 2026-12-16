@@ -1,0 +1,151 @@
+{
+  "profile": {
+    "name": "Manjima K",
+    "role": "Cyber Security Engineer",
+    "headline": "Cyber Security Engineer specializing in VAPT, Red Teaming & ISO/CERT-In Compliance",
+    "location": "Kochi, Kerala, India",
+    "experienceYears": "3+ years (since July 2023)",
+    "email": "manjimasureshbabu@gmail.com",
+    "phone": "+91 95673 75366",
+    "linkedin": "https://linkedin.com/in/manjimak",
+    "resumeUrl": "assets/Manjima_K_Resume.pdf",
+    "availability": "Open to Cyber Security Engineer, Penetration Tester, and VAPT Specialist roles.",
+    "summary": "Cyber Security Engineer based in Kochi, Kerala with 3+ years of hands-on experience in Vulnerability Assessment & Penetration Testing (VAPT) across web applications, mobile applications, APIs, and enterprise networks. Track record of identifying 150+ critical vulnerabilities, reducing exploitable risk by up to 55%, automating security workflows with Python/Bash, and leading ISO 27001, ISO 9001, ISO 20000-1, and ISO 27701 compliance programs with 100% audit clearance across CERT-In empanelled engagements.",
+    "metrics": {
+      "experience": "3+ Years Experience",
+      "vulnerabilitiesFound": "150+ Vulnerabilities Identified",
+      "isoStandards": "4 ISO Standards Implemented (27001, 9001:2015, 20000-1:2018, 27701:2019)",
+      "auditClearance": "100% Audit Clearance Rate",
+      "riskReduction": "Up to 50-55% exploitable risk reduction; 70% compliance risk reduction"
+    }
+  },
+  "experience": [
+    {
+      "role": "Cyber Security Engineer",
+      "company": "John & Smith (John & Smith Solutions / Nexavault)",
+      "location": "Kochi, Kerala",
+      "period": "Sep 2025 – Present",
+      "status": "Current / Active",
+      "highlights": [
+        "Conducted end-to-end VAPT on 20+ web and mobile applications, identifying high-impact vulnerabilities and reducing exploitable risk by 50%.",
+        "Led CERT-In engagement activities including security assessments, technical documentation, and executive-level reporting.",
+        "Maintained CERT-In empanelment compliance through continuous evidence submission, vulnerability reporting, and mitigation validation (100% audit readiness).",
+        "Investigated and prioritized findings using OWASP Top 10, OWASP WSTG, MITRE ATT&CK, and Cyber Kill Chain methodologies.",
+        "Collaborated with development and infrastructure teams to validate patch deployment, cutting recurring vulnerabilities by 30%.",
+        "Automated recurring vulnerability scanning and reporting workflows using Python and Bash, reducing manual assessment time by 20%."
+      ]
+    },
+    {
+      "role": "Associate Cyber Security Test Engineer",
+      "company": "John & Smith (John & Smith Solutions / Nexavault)",
+      "location": "Kozhikode, Kerala",
+      "period": "Sep 2024 – Sep 2025",
+      "status": "Completed",
+      "highlights": [
+        "Performed detailed VAPT on 15+ web applications and network environments, reducing the attack surface by 45%.",
+        "Executed real-world red team simulations against enterprise infrastructure, bypassing security controls and improving security posture by 55%.",
+        "Conducted CERT-In empanelment assessments across web applications and Linux environments.",
+        "Led implementation of ISO 27001, ISO 9001, ISO 20000-1, and ISO 27701 controls, achieving 100% audit clearance and reducing compliance risk by 70%.",
+        "Conducted network security audits covering firewalls, endpoint security, and network segmentation, cutting unauthorized access attempts by 60%.",
+        "Supported functional and security testing of application features, business logic, and backend workflows; documented remediation of 100+ vulnerabilities."
+      ]
+    },
+    {
+      "role": "Cyber Security Analyst",
+      "company": "TechByHeart",
+      "location": "Kochi, Kerala, India",
+      "period": "Jul 2023 – Aug 2024",
+      "status": "Completed",
+      "highlights": [
+        "Conducted penetration testing on network infrastructure, web applications, and internal systems across 10+ client environments.",
+        "Produced structured vulnerability risk reports with actionable remediation recommendations, improving client security posture by 40%.",
+        "Performed automated and manual network/web vulnerability scans with manual exploitation and false-positive triage.",
+        "Executed authenticated and unauthenticated internal penetration tests, uncovering privilege escalation and lateral movement paths.",
+        "Supported endpoint and network hardening initiatives, decreasing repeat vulnerability findings by 35%."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "category": "VAPT & Offensive Security",
+      "level": "Expert",
+      "tools": ["Burp Suite", "OWASP ZAP", "Nmap", "Nessus", "OpenVAS", "Metasploit", "Acunetix", "Postman", "MobSF", "Genymotion", "JMeter", "SonarQube", "Amass", "Subfinder", "Gobuster", "Red Teaming", "Vulnerability Management"]
+    },
+    {
+      "category": "Network Security",
+      "level": "Advanced",
+      "tools": ["Firewalls", "Network Segmentation", "TCP/IP", "OSI Model", "VPN", "Secure Remote Access", "Endpoint Hardening"]
+    },
+    {
+      "category": "Cloud & Container Security",
+      "level": "Familiar",
+      "tools": ["AWS IAM", "Security Groups", "Docker", "Cloud Security Fundamentals", "Container Security"]
+    },
+    {
+      "category": "Identity & Access Management (IAM)",
+      "level": "Advanced",
+      "tools": ["Access Control Review", "Authentication & Authorization Testing", "RBAC", "Privilege Validation"]
+    },
+    {
+      "category": "Security Concepts & Frameworks",
+      "level": "Advanced",
+      "tools": ["MITRE ATT&CK", "Cyber Kill Chain", "OWASP Top 10", "OWASP WSTG", "SAST", "DAST", "Zero Trust Principles", "Risk Management", "Threat Analysis", "Secure SDLC"]
+    },
+    {
+      "category": "Compliance & Regulatory Standards",
+      "level": "Expert",
+      "tools": ["ISO/IEC 27001", "ISO/IEC 27002", "ISO 9001:2015", "ISO/IEC 20000-1:2018", "ISO/IEC 27701:2019", "NIST CSF", "PCI-DSS", "GDPR", "CERT-In Guidelines", "RBI Guidelines"]
+    },
+    {
+      "category": "Operating Systems & Platforms",
+      "level": "Advanced",
+      "tools": ["Windows", "Linux", "Kali Linux", "macOS", "VMware", "VirtualBox"]
+    },
+    {
+      "category": "Scripting & Automation",
+      "level": "Familiar",
+      "tools": ["Python", "Bash", "HTML", "C", "C++"]
+    },
+    {
+      "category": "Security Operations & SIEM",
+      "level": "Others / Familiar",
+      "tools": ["Splunk", "ELK Stack (Elasticsearch, Logstash, Kibana)", "Wazuh", "SIEM Log Analysis", "Security Monitoring"]
+    }
+  ],
+  "methodology": [
+    { "step": "01", "name": "Recon", "detail": "Map the attack surface — assets, endpoints, tech stack, and entry points (Amass, Subfinder, Nmap, Gobuster)." },
+    { "step": "02", "name": "Exploit", "detail": "Manual and automated testing (Burp Suite, OWASP ZAP, Metasploit, MobSF) to prove what is genuinely exploitable." },
+    { "step": "03", "name": "Validate", "detail": "Triage false positives, confirm real-world business impact, and rank findings using OWASP/MITRE ATT&CK." },
+    { "step": "04", "name": "Report & Retest", "detail": "Deliver actionable developer and executive remediation guidance, then retest patches to verify closure." }
+  ],
+  "projects": [
+    {
+      "title": "Web & Mobile Application VAPT",
+      "sectors": ["Education", "Healthcare", "Banking"],
+      "role": "Penetration Tester / Security Analyst",
+      "summary": "Identified and remediated 150+ vulnerabilities across web, mobile, and REST API layers — including SQL Injection, XSS, Broken Access Control, IDOR, Authentication Bypass, and business-logic flaws.",
+      "tools": ["Burp Suite", "Nmap", "OWASP ZAP", "Nessus", "Postman", "Metasploit", "MobSF", "Genymotion", "Acunetix", "SonarQube", "JMeter", "Amass", "Subfinder", "Gobuster"],
+      "impact": "150+ issues identified, 50-60% security posture improvement, aligned with RBI guidelines and Secure SDLC."
+    },
+    {
+      "title": "Security Compliance & Audit Implementation (ISO / CERT-In)",
+      "sectors": ["Enterprise", "CERT-In"],
+      "role": "Compliance & Security Analyst",
+      "summary": "Supported enterprise clients in achieving and maintaining ISO and CERT-In compliance through structured risk audits, firewall/endpoint/network segmentation reviews, and mitigation evidence documentation.",
+      "tools": ["ISO/IEC 27001", "ISO 9001:2015", "ISO/IEC 20000-1", "ISO/IEC 27701", "NIST CSF", "CIS Controls"],
+      "impact": "100% audit clearance across 4 ISO standards, 70% compliance risk reduction, 60% reduction in unauthorized access attempts."
+    }
+  ],
+  "certifications": [
+    { "code": "CEH v12", "name": "Certified Ethical Hacker v12 (CEH)", "focus": "Offensive security & ethical hacking methodology" },
+    { "code": "CSA", "name": "Certified SOC Analyst (CSA)", "focus": "SOC operations, SIEM triage & threat detection" },
+    { "code": "Lead Auditor", "name": "Lead Auditor — ISO 9001:2015, ISO/IEC 27701:2019, ISO/IEC 20000-1:2018", "focus": "ISMS, privacy & IT service compliance auditing" },
+    { "code": "Cisco EH", "name": "Ethical Hacker (Cisco)", "focus": "Network & application penetration fundamentals" },
+    { "code": "NSE1", "name": "NSE1 — Information Security Awareness (Fortinet)", "focus": "Threat landscape & network security essentials" },
+    { "code": "CSI Linux", "name": "CSI Certified Linux Investigator", "focus": "Linux digital forensics & incident investigation" }
+  ],
+  "education": [
+    { "degree": "Bachelor of Computer Applications (BCA)", "institution": "JAIN University (Deemed-to-be University)", "type": "Undergraduate Degree" },
+    { "degree": "Diploma in Computer Engineering", "institution": "State Board of Technical Education, Kerala", "type": "Technical Diploma" }
+  ]
+}
